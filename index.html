@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clinique Vétérinaire De Sousse — Ouvert 24h/24</title>
+<meta name="description" content="Clinique vétérinaire à Sousse, ouverte 24h/24. Note 4,9/5 sur Google (108 avis). Consultations, urgences, chirurgie, vaccination pour chiens et chats.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0a1f29;
+  --navy-2:#0f2c38;
+  --teal:#13838c;
+  --teal-2:#2bb6b0;
+  --sand:#eef6f5;
+  --cream:#ffffff;
+  --accent-warm:#ff8a5c;
+  --ink:#0c1418;
+  --line: rgba(10,31,41,0.12);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;font-family:'Inter',sans-serif;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased;}
+img,svg{display:block;max-width:100%;}
+h1,h2,h3{font-family:'Fraunces',serif;margin:0;line-height:1.05;letter-spacing:-0.01em;}
+a{color:inherit;text-decoration:none;}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px;}
+.eyebrow{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);display:flex;align-items:center;gap:10px;}
+.eyebrow::before{content:"";width:18px;height:2px;background:var(--teal);display:inline-block;}
+
+/* signature pill: 24/7 pulse badge */
+.pulse-badge{
+  display:inline-flex;align-items:center;gap:9px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
+  border-radius:30px;padding:7px 16px 7px 12px;
+  font-family:'Space Mono',monospace;font-size:13px;color:var(--cream);
+}
+.pulse-dot{width:9px;height:9px;border-radius:50%;background:#4ade80;position:relative;flex-shrink:0;}
+.pulse-dot::after{content:"";position:absolute;inset:-4px;border-radius:50%;background:#4ade80;opacity:.45;animation:pulse 1.8s infinite;}
+@keyframes pulse{0%{transform:scale(.6);opacity:.5;}70%{transform:scale(1.8);opacity:0;}100%{opacity:0;}}
+
+/* ===== Header ===== */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,0.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;max-width:1180px;margin:0 auto;}
+.logo{font-family:'Fraunces',serif;font-weight:700;font-size:21px;display:flex;align-items:center;gap:10px;}
+.logo .dot{width:9px;height:9px;background:var(--teal);border-radius:50%;display:inline-block;}
+.nav-links{display:flex;gap:26px;font-size:14px;font-weight:600;}
+.nav-links a{opacity:.75;transition:opacity .2s;}
+.nav-links a:hover{opacity:1;color:var(--teal);}
+.nav-cta{background:var(--navy);color:var(--cream);padding:10px 20px;border-radius:3px;font-weight:700;font-size:14px;transition:background .2s;}
+.nav-cta:hover{background:var(--teal);}
+
+/* ===== Hero ===== */
+.hero{position:relative;background:var(--navy);color:var(--cream);overflow:hidden;padding:60px 0 0;}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;}
+.hero h1{font-size:clamp(36px,5vw,58px);color:var(--cream);}
+.hero h1 em{font-style:italic;color:var(--teal-2);font-weight:500;}
+.hero p.lede{font-size:18px;line-height:1.6;color:rgba(255,255,255,.78);max-width:480px;margin-top:18px;}
+.hero-meta{display:flex;gap:14px;margin-top:22px;flex-wrap:wrap;align-items:center;}
+.stars{color:#ffd166;font-size:15px;letter-spacing:2px;}
+.hero-ctas{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap;}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:15px 26px;border-radius:3px;font-weight:700;font-size:15px;transition:transform .2s, background .2s;border:2px solid transparent;}
+.btn-primary{background:var(--teal);color:var(--cream);}
+.btn-primary:hover{background:var(--teal-2);transform:translateY(-2px);}
+.btn-warm{background:var(--accent-warm);color:#1a0f08;}
+.btn-warm:hover{transform:translateY(-2px);}
+.btn-ghost{border-color:rgba(255,255,255,.35);color:var(--cream);}
+.btn-ghost:hover{border-color:var(--cream);}
+
+.hero-visual{position:relative;height:420px;border-radius:6px;overflow:hidden;}
+.hero-photo{width:100%;height:100%;object-fit:cover;filter:saturate(1.02) contrast(1.02);}
+.hero-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(10,31,41,0) 35%, rgba(10,31,41,.6) 100%);}
+.hero-rating-card{position:absolute;top:24px;left:6%;z-index:2;background:var(--cream);color:var(--ink);padding:14px 16px;border-radius:4px;display:flex;align-items:center;gap:12px;box-shadow:0 14px 30px rgba(0,0,0,.35);}
+.hero-rating-card .num{font-family:'Fraunces',serif;font-weight:800;font-size:28px;}
+.hero-rating-card small{display:block;font-size:11px;color:#52606b;font-family:'Space Mono',monospace;}
+
+.hero-strip{border-top:1px solid rgba(255,255,255,.12);margin-top:46px;}
+.strip-inner{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;}
+.strip-inner > div{padding:22px 10px;border-left:1px solid rgba(255,255,255,.12);font-family:'Space Mono',monospace;}
+.strip-inner > div:first-child{border-left:none;}
+.strip-inner .big{font-family:'Fraunces',serif;font-size:26px;color:var(--teal-2);font-weight:700;}
+.strip-inner small{font-size:11px;color:rgba(255,255,255,.6);letter-spacing:.04em;}
+
+/* ===== Section generic ===== */
+section{padding:90px 0;}
+.section-head{max-width:620px;margin-bottom:56px;}
+.section-head h2{font-size:clamp(30px,3.6vw,44px);margin-top:14px;}
+.section-head p{margin-top:14px;font-size:16px;color:#4a5660;line-height:1.6;}
+
+/* ===== Services ===== */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.service-card{background:var(--sand);border:1px solid var(--line);border-radius:5px;overflow:hidden;transition:transform .25s, box-shadow .25s;}
+.service-card:hover{transform:translateY(-6px);box-shadow:0 18px 34px rgba(10,31,41,.1);}
+.service-art{height:170px;overflow:hidden;position:relative;background:#cfe6e4;}
+.service-art img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s;}
+.service-card:hover .service-art img{transform:scale(1.05);}
+.service-body{padding:24px;}
+.service-tag{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.08em;color:var(--teal);text-transform:uppercase;}
+.service-body h3{font-size:21px;margin-top:8px;}
+.service-body p{margin-top:10px;font-size:14.5px;color:#4a5660;line-height:1.6;}
+.service-urgent .service-tag{color:var(--accent-warm);}
+
+/* ===== Why us ===== */
+.why{background:var(--navy);color:var(--cream);}
+.why .section-head p{color:rgba(255,255,255,.7);}
+.why .eyebrow{color:var(--teal-2);}
+.why .eyebrow::before{background:var(--teal-2);}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.12);}
+.why-item{background:var(--navy);padding:34px 26px;}
+.why-item .ico{width:36px;height:36px;margin-bottom:18px;color:var(--teal-2);}
+.why-item h3{font-size:18px;color:var(--cream);}
+.why-item p{margin-top:10px;font-size:14px;color:rgba(255,255,255,.65);line-height:1.6;}
+
+/* ===== Reviews ===== */
+.reviews-top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:50px;}
+.rating-block{display:flex;align-items:center;gap:22px;}
+.rating-block .score{font-family:'Fraunces',serif;font-weight:800;font-size:64px;line-height:1;}
+.rating-block .stars{font-size:20px;}
+.rating-block small{display:block;font-family:'Space Mono',monospace;color:#4a5660;font-size:12px;margin-top:4px;}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.review-card{background:var(--sand);border:1px solid var(--line);border-radius:5px;padding:26px;}
+.review-card .stars{font-size:13px;margin-bottom:14px;}
+.review-card p{font-size:15px;line-height:1.65;color:#1c2b32;}
+.review-foot{display:flex;align-items:center;gap:10px;margin-top:20px;}
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--navy);color:var(--teal-2);display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:700;font-size:14px;}
+.review-foot .who{font-weight:700;font-size:13.5px;}
+.review-foot .meta{font-size:12px;color:#8b97a0;}
+
+/* ===== Process ===== */
+.process{background:var(--sand);}
+.process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:step;}
+.process-card{position:relative;padding:34px 26px;background:var(--cream);border:1px solid var(--line);border-radius:5px;}
+.process-card::before{counter-increment:step;content:counter(step,decimal-leading-zero);font-family:'Space Mono',monospace;font-weight:700;font-size:13px;background:var(--ink);color:var(--teal-2);padding:4px 9px;border-radius:3px;display:inline-block;margin-bottom:18px;}
+.process-card h3{font-size:19px;}
+.process-card p{margin-top:10px;font-size:14.5px;color:#4a5660;line-height:1.6;}
+
+/* ===== Booking form ===== */
+.booking{background:var(--cream);}
+.booking-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:start;}
+.booking-intro p{margin-top:16px;font-size:16px;color:#4a5660;line-height:1.65;max-width:420px;}
+.booking-badges{display:flex;align-items:center;gap:14px;margin-top:24px;flex-wrap:wrap;}
+.booking-card{background:var(--sand);border:1px solid var(--line);border-radius:6px;padding:34px;}
+.bf-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.bf-field{margin-bottom:16px;display:flex;flex-direction:column;}
+.bf-field label{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--navy);margin-bottom:7px;}
+.bf-field input,.bf-field select,.bf-field textarea{font-family:'Inter',sans-serif;font-size:15px;color:var(--ink);background:var(--cream);border:1.5px solid var(--line);border-radius:3px;padding:11px 13px;width:100%;transition:border-color .2s;}
+.bf-field input:focus,.bf-field select:focus,.bf-field textarea:focus{outline:none;border-color:var(--teal);}
+.bf-field textarea{resize:vertical;}
+.bf-submit{width:100%;justify-content:center;margin-top:6px;cursor:pointer;font-family:'Inter',sans-serif;border:none;}
+.bf-submit:disabled{opacity:.6;cursor:not-allowed;transform:none;}
+.bf-error{color:#c0392b;font-size:13.5px;margin-top:12px;min-height:1px;}
+.booking-success{text-align:center;padding:22px 10px 6px;margin-top:10px;border-top:1px dashed var(--line);}
+.booking-success svg{margin:0 auto 14px;color:var(--teal);}
+.booking-success h3{font-size:22px;}
+.booking-success p{margin-top:10px;color:#4a5660;font-size:15px;line-height:1.6;}
+@media(max-width:980px){.booking-grid{grid-template-columns:1fr;}.bf-row{grid-template-columns:1fr;}}
+
+/* ===== Location / contact ===== */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;}
+.info-card{background:var(--navy);color:var(--cream);border-radius:5px;padding:38px;}
+.info-card h3{font-size:24px;color:var(--cream);margin-bottom:22px;}
+.info-row{display:flex;gap:14px;padding:14px 0;border-top:1px solid rgba(255,255,255,.12);font-size:15px;}
+.info-row:first-of-type{border-top:none;}
+.info-row .lbl{width:110px;flex-shrink:0;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.06em;color:var(--teal-2);text-transform:uppercase;padding-top:2px;}
+.info-row .val{color:rgba(255,255,255,.88);line-height:1.5;}
+.open-tag{display:inline-flex;align-items:center;gap:7px;margin-top:6px;font-family:'Space Mono',monospace;font-size:11px;background:rgba(74,222,128,.15);color:#4ade80;padding:4px 10px;border-radius:3px;}
+.info-actions{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap;}
+.map-frame{border-radius:5px;overflow:hidden;border:1px solid var(--line);height:100%;min-height:380px;}
+.map-frame iframe{width:100%;height:100%;min-height:380px;border:0;}
+
+/* ===== Footer ===== */
+footer{background:#071620;color:rgba(255,255,255,.6);padding:50px 0 26px;}
+.foot-grid{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:30px;}
+.foot-logo{font-family:'Fraunces',serif;color:var(--cream);font-size:22px;font-weight:700;}
+.foot-cols{display:flex;gap:50px;flex-wrap:wrap;}
+.foot-col h4{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.08em;color:var(--teal-2);text-transform:uppercase;margin-bottom:14px;}
+.foot-col a,.foot-col p{display:block;font-size:14px;margin-bottom:9px;color:rgba(255,255,255,.65);}
+.foot-bottom{display:flex;justify-content:space-between;padding-top:22px;font-size:12.5px;flex-wrap:wrap;gap:10px;}
+
+/* ===== Sticky mobile CTA ===== */
+.sticky-cta{position:fixed;bottom:0;left:0;right:0;z-index:60;background:var(--navy);padding:12px 18px;display:none;justify-content:space-between;align-items:center;gap:12px;box-shadow:0 -8px 24px rgba(0,0,0,.25);}
+.sticky-cta a{flex:1;text-align:center;}
+.sticky-cta .btn{width:100%;justify-content:center;padding:13px 10px;}
+
+@media(max-width:980px){
+  .hero-grid{grid-template-columns:1fr;}
+  .hero-visual{height:280px;margin-top:30px;}
+  .strip-inner{grid-template-columns:repeat(2,1fr);}
+  .services-grid,.why-grid,.reviews-grid,.process-grid{grid-template-columns:1fr 1fr;}
+  .contact{grid-template-columns:1fr;}
+  .nav-links{display:none;}
+}
+@media(max-width:640px){
+  .services-grid,.why-grid,.reviews-grid,.process-grid{grid-template-columns:1fr;}
+  .nav-cta{display:none;}
+  .sticky-cta{display:flex;}
+  section{padding:64px 0;}
+  body{padding-bottom:72px;}
+  .rating-block .score{font-size:48px;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo"><span class="dot"></span>Clinique <span style="font-weight:400;font-style:italic;">Vétérinaire</span> Sousse</div>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#avis">Avis</a>
+      <a href="#reserver">Rendez-vous</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="tel:+21699096100">99 096 100</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Clinique vétérinaire · Sousse</div>
+      <h1>Vos animaux soignés<br><em>jour et nuit, sans attendre.</em></h1>
+      <p class="lede">La Clinique Vétérinaire De Sousse accueille chiens et chats 24h/24, avec une équipe reconnue par ses patients pour sa bienveillance et la qualité de ses soins.</p>
+      <div class="hero-meta">
+        <span class="pulse-badge"><span class="pulse-dot"></span>Ouvert 24h/24</span>
+        <span style="font-size:14px;color:rgba(255,255,255,.7);">★ 4,9/5 · 108 avis Google</span>
+      </div>
+      <div class="hero-ctas">
+        <a class="btn btn-warm" href="tel:+21699096100">🚑 Urgence — Appeler maintenant</a>
+        <a class="btn btn-ghost" href="#reserver">Prendre rendez-vous</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img class="hero-photo" src="https://images.pexels.com/photos/7469231/pexels-photo-7469231.jpeg?auto=compress&cs=tinysrgb&w=1600&h=1100&fit=crop" alt="Vétérinaire bienveillante avec un chien à la clinique" loading="eager">
+      <div class="hero-rating-card">
+        <div class="num">4,9</div>
+        <div><span class="stars">★★★★★</span><small>108 AVIS GOOGLE</small></div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-strip">
+    <div class="wrap strip-inner">
+      <div><div class="big">4,9</div><small>NOTE GOOGLE</small></div>
+      <div><div class="big">108</div><small>AVIS CLIENTS</small></div>
+      <div><div class="big">24/7</div><small>OUVERT TOUTE L'ANNÉE</small></div>
+      <div><div class="big">100%</div><small>BIENVEILLANCE</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Nos services</div>
+      <h2>Des soins complets, pour chaque étape de leur vie.</h2>
+      <p>De la visite de routine à l'urgence de nuit, notre équipe prend en charge vos animaux avec la même attention — celle que nos patients décrivent dans chaque avis.</p>
+    </div>
+    <div class="services-grid">
+
+      <div class="service-card">
+        <div class="service-art">
+          <img src="https://images.pexels.com/photos/6235114/pexels-photo-6235114.jpeg?auto=compress&cs=tinysrgb&w=1200&h=800&fit=crop" alt="Consultation et examen général d'un chien" loading="lazy">
+        </div>
+        <div class="service-body">
+          <div class="service-tag">Consultation</div>
+          <h3>Examens & check-up</h3>
+          <p>Bilan de santé complet, diagnostic et conseils adaptés à chaque animal, à chaque âge.</p>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-art">
+          <img src="https://images.pexels.com/photos/28644631/pexels-photo-28644631.jpeg?auto=compress&cs=tinysrgb&w=1200&h=800&fit=crop" alt="Vétérinaire examinant un chat avec un stéthoscope" loading="lazy">
+        </div>
+        <div class="service-body">
+          <div class="service-tag">Médecine féline & canine</div>
+          <h3>Vaccination & prévention</h3>
+          <p>Protocoles de vaccination, vermifugation et suivi préventif pour chiens et chats.</p>
+        </div>
+      </div>
+
+      <div class="service-card service-urgent">
+        <div class="service-art">
+          <img src="https://images.pexels.com/photos/7474859/pexels-photo-7474859.jpeg?auto=compress&cs=tinysrgb&w=1200&h=800&fit=crop" alt="Vétérinaire préparant une injection en urgence" loading="lazy">
+        </div>
+        <div class="service-body">
+          <div class="service-tag">24h/24</div>
+          <h3>Urgences & chirurgie</h3>
+          <p>Prise en charge immédiate, de jour comme de nuit — comme le rappellent nos clients qui nous ont confié un animal en détresse.</p>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-art">
+          <img src="https://images.pexels.com/photos/6234610/pexels-photo-6234610.jpeg?auto=compress&cs=tinysrgb&w=1200&h=800&fit=crop" alt="Échographie vétérinaire sur un chien" loading="lazy">
+        </div>
+        <div class="service-body">
+          <div class="service-tag">Imagerie</div>
+          <h3>Échographie & radiologie</h3>
+          <p>Outils de diagnostic avancés pour identifier rapidement la cause d'un problème de santé.</p>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-art">
+          <img src="https://images.pexels.com/photos/6816857/pexels-photo-6816857.jpeg?auto=compress&cs=tinysrgb&w=1200&h=800&fit=crop" alt="Chaton préparé pour la vaccination" loading="lazy">
+        </div>
+        <div class="service-body">
+          <div class="service-tag">Adoption & nouveaux arrivants</div>
+          <h3>Suivi des chatons & chiots</h3>
+          <p>Premier bilan, vaccins et accompagnement complet pour bien démarrer avec votre nouvel animal.</p>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-art">
+          <img src="https://images.pexels.com/photos/15551426/pexels-photo-15551426.jpeg?auto=compress&cs=tinysrgb&w=1200&h=800&fit=crop" alt="Vétérinaire professionnelle dans son bureau" loading="lazy">
+        </div>
+        <div class="service-body">
+          <div class="service-tag">Conseil</div>
+          <h3>Suivi personnalisé</h3>
+          <p>Une équipe disponible pour répondre à vos questions et accompagner chaque traitement.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Pourquoi cette clinique</div>
+      <h2>Ce que nos patients disent, en vrai.</h2>
+      <p>Pas de promesses marketing — juste ce que les avis Google répètent, avis après avis.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-item">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.8 8.6c0 4.5-8.8 9.4-8.8 9.4S3.2 13.1 3.2 8.6a4.4 4.4 0 0 1 8.8-1.9 4.4 4.4 0 0 1 8.8 1.9Z"/></svg>
+        <h3>Bienveillance</h3>
+        <p>Une équipe décrite comme "attentionnée et rassurante" dans la majorité des avis clients.</p>
+      </div>
+      <div class="why-item">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+        <h3>Disponible 24h/24</h3>
+        <p>Une clinique ouverte jour et nuit, même pour les urgences les plus tardives.</p>
+      </div>
+      <div class="why-item">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-4z"/></svg>
+        <h3>Qualité des soins</h3>
+        <p>Des explications claires à chaque étape, citées par nos patients comme un vrai point fort.</p>
+      </div>
+      <div class="why-item">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 11a5 5 0 1 0-10 0M5 21h14M7 21v-4a5 5 0 0 1 10 0v4"/></svg>
+        <h3>Confiance</h3>
+        <p>Des clients fidèles qui recommandent la clinique à leur entourage après chaque visite.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="avis">
+  <div class="wrap">
+    <div class="reviews-top">
+      <div>
+        <div class="eyebrow">Avis Google</div>
+        <div class="rating-block" style="margin-top:14px;">
+          <div class="score">4,9</div>
+          <div><div class="stars">★★★★★</div><small>BASÉ SUR 108 AVIS VÉRIFIÉS</small></div>
+        </div>
+      </div>
+      <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=Clinique%20V%C3%A9t%C3%A9rinaire%20De%20Sousse" target="_blank" rel="noopener">Voir tous les avis</a>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"Excellente clinique vétérinaire à Sousse. Je remercie particulièrement Dr Dorra Ben Braiek pour sa prise en charge professionnelle, attentionnée et rassurante de mon chat. Elle a été très à l'écoute et a expliqué chaque étape avec beaucoup de soin."</p>
+        <div class="review-foot">
+          <div class="avatar">N</div>
+          <div><div class="who">Nf Chilling</div><div class="meta">il y a 6 mois · 1 avis</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"Très ravie des services de ce cabinet vétérinaire. Nous avons adopté un chat et tout s'est déroulé parfaitement. L'équipe a été très professionnelle, attentive et bienveillante. Le vaccin a été réalisé dans d'excellentes conditions."</p>
+        <div class="review-foot">
+          <div class="avatar">R</div>
+          <div><div class="who">Rim Khelifi</div><div class="meta">il y a 6 mois · 2 avis</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"Merci Dr Dorra d'être venue le soir sauver toutou. Je recommande la clinique vétérinaire de Sousse, toujours disponible et très compétente. Elle a sauvé notre chien qui a failli mourir."</p>
+        <div class="review-foot">
+          <div class="avatar">H</div>
+          <div><div class="who">Houssem Benhmid</div><div class="meta">il y a 2 semaines · 3 avis</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process" class="process">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Comment ça se passe</div>
+      <h2>De l'appel aux soins, sans détour.</h2>
+    </div>
+    <div class="process-grid">
+      <div class="process-card">
+        <h3>Vous nous contactez</h3>
+        <p>Par téléphone à toute heure, ou via le formulaire de rendez-vous, avec le motif de la visite.</p>
+      </div>
+      <div class="process-card">
+        <h3>On organise la prise en charge</h3>
+        <p>Consultation programmée ou urgence immédiate selon l'état de votre animal.</p>
+      </div>
+      <div class="process-card">
+        <h3>Votre animal est soigné</h3>
+        <p>Diagnostic, traitement et explications claires, avec un suivi si nécessaire.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reserver" class="booking">
+  <div class="wrap booking-grid">
+    <div class="booking-intro">
+      <div class="eyebrow">Rendez-vous</div>
+      <h2>Envoyez votre demande,<br>on vous répond vite.</h2>
+      <p>Remplissez le formulaire avec les informations sur votre animal. Votre demande nous arrive directement par e-mail — pour une urgence, appelez directement le <a href="tel:+21699096100" style="color:var(--teal);font-weight:700;">99 096 100</a>, disponible 24h/24.</p>
+      <div class="booking-badges">
+        <span class="pulse-badge" style="background:rgba(19,131,140,.08);border-color:rgba(19,131,140,.2);color:var(--navy);"><span class="pulse-dot"></span>Ouvert 24h/24</span>
+        <span style="font-size:13.5px;color:#4a5660;">Réponse rapide · sans engagement</span>
+      </div>
+    </div>
+
+    <div class="booking-card">
+      <form id="bookingForm" class="booking-form" novalidate>
+        <div class="bf-row">
+          <div class="bf-field">
+            <label for="bf-name">Nom complet</label>
+            <input type="text" id="bf-name" name="name" required placeholder="Votre nom">
+          </div>
+          <div class="bf-field">
+            <label for="bf-phone">Téléphone</label>
+            <input type="tel" id="bf-phone" name="phone" required placeholder="Ex : 99 096 100">
+          </div>
+        </div>
+        <div class="bf-row">
+          <div class="bf-field">
+            <label for="bf-animal">Animal</label>
+            <select id="bf-animal" name="animal">
+              <option value="Chien">Chien</option>
+              <option value="Chat">Chat</option>
+              <option value="Autre">Autre</option>
+            </select>
+          </div>
+          <div class="bf-field">
+            <label for="bf-date">Date souhaitée</label>
+            <input type="date" id="bf-date" name="preferred_date" required>
+          </div>
+        </div>
+        <div class="bf-field">
+          <label for="bf-motif">Motif de la visite</label>
+          <select id="bf-motif" name="reason">
+            <option value="Consultation / check-up">Consultation / check-up</option>
+            <option value="Vaccination">Vaccination</option>
+            <option value="Urgence">Urgence</option>
+            <option value="Chirurgie">Chirurgie</option>
+            <option value="Autre">Autre</option>
+          </select>
+        </div>
+        <div class="bf-field">
+          <label for="bf-msg">Message (optionnel)</label>
+          <textarea id="bf-msg" name="message" rows="3" placeholder="Précisions sur l'état de votre animal..."></textarea>
+        </div>
+
+        <input type="hidden" name="_subject" value="Nouvelle demande de rendez-vous — Clinique Vétérinaire De Sousse">
+        <input type="hidden" name="_template" value="table">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
+        <button type="submit" class="btn btn-primary bf-submit">
+          <span class="bf-submit-text">Envoyer ma demande</span>
+        </button>
+        <p class="bf-error" id="bf-error" role="alert"></p>
+      </form>
+
+      <div class="booking-success" id="bookingSuccess" hidden>
+        <svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg>
+        <h3>Demande envoyée !</h3>
+        <p>Merci, votre demande de rendez-vous a bien été envoyée par e-mail. Notre équipe vous recontacte très vite au numéro indiqué.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact">
+    <div class="info-card">
+      <h3>Infos pratiques</h3>
+      <div class="info-row"><div class="lbl">Adresse</div><div class="val">Khzema Gharbia, Rue Imam Boukhari, Sousse 4071</div></div>
+      <div class="info-row"><div class="lbl">Téléphone</div><div class="val">99 096 100</div></div>
+      <div class="info-row"><div class="lbl">Horaires</div><div class="val">Tous les jours, à toute heure<br><span class="open-tag"><span class="pulse-dot" style="background:#4ade80;"></span>Ouvert 24h/24</span></div></div>
+      <div class="info-row"><div class="lbl">Note</div><div class="val">4,9 / 5 — 108 avis Google</div></div>
+      <div class="info-actions">
+        <a class="btn btn-warm" href="tel:+21699096100">Appeler — Urgence</a>
+        <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Clinique%20V%C3%A9t%C3%A9rinaire%20De%20Sousse" target="_blank" rel="noopener">Itinéraire</a>
+      </div>
+    </div>
+    <div class="map-frame">
+      <iframe src="https://maps.google.com/maps?q=RJW5%2BC3,%20Sousse&t=&z=16&ie=UTF8&iwloc=&output=embed" loading="lazy" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo">Clinique Vétérinaire De Sousse</div>
+        <p style="margin-top:10px;max-width:280px;">Soins pour chiens et chats, ouvert 24h/24. Note 4,9/5 sur Google.</p>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h4>Clinique</h4>
+          <a href="#services">Nos services</a>
+          <a href="#avis">Avis clients</a>
+          <a href="#reserver">Prendre rendez-vous</a>
+        </div>
+        <div class="foot-col">
+          <h4>Contact</h4>
+          <a href="tel:+21699096100">99 096 100</a>
+          <p>Khzema Gharbia, Rue Imam Boukhari, Sousse 4071</p>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Clinique Vétérinaire De Sousse</span>
+      <span>Ouvert 24h/24, 7j/7</span>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky-cta">
+  <a class="btn btn-warm" href="tel:+21699096100">🚑 Urgence</a>
+  <a class="btn btn-ghost" href="#reserver">Rendez-vous</a>
+</div>
+
+<script>
+(function(){
+  var form = document.getElementById('bookingForm');
+  var success = document.getElementById('bookingSuccess');
+  var errorEl = document.getElementById('bf-error');
+  var submitBtn = form.querySelector('.bf-submit');
+  var submitText = form.querySelector('.bf-submit-text');
+
+  // Remplacez l'adresse ci-dessous par l'e-mail réel de la clinique.
+  var ENDPOINT = 'https://formsubmit.co/ajax/votre-email@example.com';
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault(); // empêche toute redirection / changement de page
+
+    errorEl.textContent = '';
+    var data = new FormData(form);
+
+    if (data.get('_honey')) { return; } // anti-spam silencieux
+
+    submitBtn.disabled = true;
+    submitText.textContent = 'Envoi en cours...';
+
+    fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: data
+    })
+    .then(function(res){
+      if (!res.ok) { throw new Error('network'); }
+      return res.json().catch(function(){ return {}; });
+    })
+    .then(function(){
+      success.hidden = false;
+      submitBtn.disabled = false;
+      submitText.textContent = 'Envoyer ma demande';
+      form.reset();
+      success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    })
+    .catch(function(){
+      submitBtn.disabled = false;
+      submitText.textContent = 'Envoyer ma demande';
+      errorEl.textContent = "Une erreur est survenue. Pour une urgence, appelez le 99 096 100.";
+    });
+  });
+})();
+</script>
+</body>
+</html>
